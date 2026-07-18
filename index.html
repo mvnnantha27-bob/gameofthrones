@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles of Westeros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Rainbow Side Frames -->
+    <div class="rainbow-frame frame-left"></div>
+    <div class="rainbow-frame frame-right"></div>
+
+    <!-- Main Dynamic Container -->
+    <main class="content-wrapper">
+        
+        <!-- Navigation Bar -->
+        <nav class="nav-menu">
+            <button class="nav-btn active" data-target="page-story">The Story</button>
+            <button class="nav-btn" data-target="page-dragons">Dragon Fire</button>
+            <button class="nav-btn" data-target="page-mother">Mother of Dragons</button>
+        </nav>
+
+        <!-- PAGE 1: THE STORY -->
+        <section id="page-story" class="page-view active">
+            <h1 class="throne-title">Game of Thrones</h1>
+            <p class="subtitle">The Epic Chronicle of Westeros</p>
+            <div class="story-body">
+                <p>Trouble is brewing in the Seven Kingdoms of Westeros. For the driven inhabitants of this visionary world, control of the Iron Throne holds the ultimate promise of power. In a land where summers can last decades and winters a lifetime, alliances are forged and shattered, dynasties fall, and an ancient, forgotten evil awakens in the frozen North.</p>
+                <p>From the noble Starks of Winterfell to the scheming Lannisters of Casterly Rock, every Great House plays a deadly game. Meanwhile, across the Narrow Sea, the last remnant of a deposed royal dynasty plots her return to reclaim her birthright with fire and blood.</p>
+            </div>
+        </section>
+
+        <!-- PAGE 2: DRAGON FIRE -->
+        <section id="page-dragons" class="page-view">
+            <h1 class="throne-title">Breathe Fire</h1>
+            <p class="subtitle">Dracarys</p>
+            <div class="fire-container">
+                <!-- Particle elements for fire animation -->
+                <div class="fire-particle"></div>
+                <div class="fire-particle"></div>
+                <div class="fire-particle"></div>
+                <div class="dragon-silhouette">🔥</div>
+            </div>
+            <p class="description">The dragons—Drogon, Rhaegal, and Viserion—are living weapons of mass destruction. When the command <em>"Dracarys"</em> is uttered, apocalyptic dragon fire is unleashed, melting stone and turning armies to ash.</p>
+        </section>
+
+        <!-- PAGE 3: MOTHER OF DRAGONS -->
+        <section id="page-mother" class="page-view">
+            <h1 class="throne-title">Daenerys Targaryen</h1>
+            <p class="subtitle">First of Her Name</p>
+            <div class="queen-container">
+                <div class="aura-glow"></div>
+                <div class="crown-icon">👑</div>
+            </div>
+            <p class="description">Daenerys Stormborn, the Unburnt, Breaker of Chains, and Mother of Dragons. Her rise from an exiled princess to a conquering queen remains one of the most powerful legacies in the history of the Seven Kingdoms.</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

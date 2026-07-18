@@ -1,0 +1,203 @@
+/* Core Styling & Variables */
+:root {
+    --bg-color: #0d0d0d;
+    --text-gold: #c9a054;
+    --text-light: #e0e0e0;
+    --font-serif: 'Cinzel', 'Georgia', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+/* Rainbow Animated Side Frames */
+.rainbow-frame {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    z-index: 100;
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    background-size: 400%;
+    animation: rainbowShift 12s linear infinite;
+}
+
+.frame-left { left: 0; }
+.frame-right { right: 0; }
+
+@keyframes rainbowShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Main Layout Grid */
+.content-wrapper {
+    max-width: 900px;
+    width: 100%;
+    padding: 40px 60px;
+    margin: 0 25px;
+    text-align: center;
+}
+
+/* Dynamic Page Views with Transitions */
+.page-view {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.page-view.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Typography */
+.throne-title {
+    font-family: var(--font-serif);
+    color: var(--text-gold);
+    font-size: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.7);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-family: var(--font-serif);
+    color: #888;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.story-body, .description {
+    line-height: 1.8;
+    color: #b5b5b5;
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.story-body p {
+    margin-bottom: 20px;
+}
+
+/* JavaScript Navigation Controls */
+.nav-menu {
+    margin-bottom: 50px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--text-gold);
+    color: var(--text-gold);
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-family: var(--font-serif);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: var(--text-gold);
+    color: #000;
+    box-shadow: 0 0 15px rgba(201, 160, 84, 0.4);
+}
+
+/* ANIMATION 1: Dragon Fire Mechanics */
+.fire-container {
+    position: relative;
+    height: 200px;
+    margin-bottom: 30px;
+    background: radial-gradient(circle, rgba(40,10,0,1) 0%, rgba(13,13,13,1) 70%);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dragon-silhouette {
+    font-size: 4rem;
+    line-height: 200px;
+    animation: roar 3s ease-in-out infinite;
+}
+
+.fire-particle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(#ffdd00, #ff3c00, transparent);
+    border-radius: 50%;
+    filter: blur(5px);
+    animation: burn 2s infinite ease-in;
+    opacity: 0;
+}
+
+.fire-particle:nth-child(1) { left: 45%; animation-delay: 0s; width: 60px; }
+.fire-particle:nth-child(2) { left: 52%; animation-delay: 0.5s; width: 45px; }
+.fire-particle:nth-child(3) { left: 48%; animation-delay: 1.1s; width: 70px; }
+
+@keyframes burn {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { background: #ff7300; }
+    100% { transform: translateY(-160px) scale(0.2); opacity: 0; }
+}
+
+@keyframes roar {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #ff3c00); }
+    50% { transform: scale(1.15); filter: drop-shadow(0 0 25px #ffdd00); }
+}
+
+/* ANIMATION 2: Mother of Dragons Regal Aura */
+.queen-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.crown-icon {
+    font-size: 3.5rem;
+    z-index: 2;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.aura-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,160,84,0.3) 0%, transparent 70%);
+    animation: royalPulse 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes royalPulse {
+    0%, 100% { transform: scale(0.9); opacity: 0.5; }
+    50% { transform: scale(1.3); opacity: 0.9; }
+}
